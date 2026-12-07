@@ -1,117 +1,20 @@
 # Currency Data Pipeline
 
-API desenvolvida em Python com FastAPI para consulta de cotações do dólar (USD/BRL) através de uma API financeira externa.
+Montei uma API em Python pra entender o caminho de uma cotação: buscar os dados em uma API externa, ler o JSON e devolver só a informação que interessa.
 
----
+O [código](projeto_dolar.py) consulta até 30 registros de USD/BRL na AwesomeAPI. Em vez de retornar a lista inteira, ele procura uma **cotação de compra** (`bid`) igual à que você digitou e devolve a primeira data encontrada. Se não houver uma correspondência exata, devolve uma mensagem dizendo que não encontrou o valor.
 
-## Sobre o projeto
+## Testar no computador
 
-O projeto foi desenvolvido para praticar integração entre uma aplicação Python e uma fonte externa de dados financeiros.
-
-A aplicação realiza uma requisição para obter as cotações do dólar e disponibiliza um endpoint que permite pesquisar se determinado valor de cotação foi registrado nas últimas 30 cotações disponíveis.
-
----
-
-## Funcionalidades
-
-- Consulta de cotações do dólar
-- Integração com API financeira externa
-- Pesquisa de um valor específico de cotação
-- Retorno da data em que o valor foi encontrado
-- Tratamento básico para valores não encontrados
-- Documentação automática dos endpoints através do FastAPI
-
----
-
-## Tecnologias utilizadas
-
-- **Python 3**
-- **FastAPI** — criação da API REST
-- **Requests** — requisições HTTP
-- **AwesomeAPI** — fonte dos dados de cotação
-- **Uvicorn** — servidor para execução da aplicação
-
----
-
-## Endpoint principal
-
-### `GET /cotacao-dolar?pesquisa={valor}`
-
-Pesquisa um determinado valor de cotação do dólar entre as últimas 30 cotações.
-
-Exemplo:
-
-```text
-/cotacao-dolar?pesquisa=5.72
-```
-
-Quando o valor é encontrado, a API retorna a data e a cotação correspondente.
-
----
-
-## Estrutura do projeto
-
-- `projeto_dolar.py` — aplicação FastAPI
-- `README.md` — documentação do projeto
-
----
-
-## Como executar
-
-Clone o repositório:
+Com Python instalado, rode estes comandos na raiz do repositório:
 
 ```bash
-git clone https://github.com/EnukNogueira/currency-data-pipeline.git
-cd currency-data-pipeline
+python -m pip install fastapi requests uvicorn
+python -m uvicorn projeto_dolar:app --reload
 ```
 
-Instale as dependências:
+Abra [a documentação interativa](http://127.0.0.1:8000/docs) e experimente `GET /cotacao-dolar` passando um valor em `pesquisa`. Por exemplo: `/cotacao-dolar?pesquisa=5.72`. Esse valor é só um exemplo: o resultado depende do que a AwesomeAPI devolver na hora.
 
-```bash
-pip install fastapi requests uvicorn
-```
+A consulta precisa de conexão com a internet. A aplicação não guarda histórico próprio nem faz uma busca por valores aproximados.
 
-Execute a aplicação:
-
-```bash
-uvicorn projeto_dolar:app --reload
-```
-
-A documentação interativa estará disponível em:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-## Conceitos praticados
-
-- [x] Criação de API REST
-- [x] FastAPI
-- [x] Requisições HTTP
-- [x] Consumo de API externa
-- [x] Manipulação de dados JSON
-- [x] Parâmetros de consulta
-- [x] Tratamento de respostas
-- [x] Documentação automática de API
-
----
-
-## Objetivo do estudo
-
-O objetivo foi praticar o consumo de APIs externas utilizando Python e entender como disponibilizar esses dados através de uma API própria.
-
-O projeto também serviu como base para meus estudos sobre integração e manipulação de dados.
-
----
-
-## Autor
-
-**Enuk Nogueira**
-
-Estudante de Big Data e Inteligência Analítica pela PUCPR, com foco em Análise de Dados e Ciência de Dados.
-
-[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/enuknogueira/)
-
-[![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/EnukNogueira)
+**Enuk Nogueira** · [LinkedIn](https://www.linkedin.com/in/enuknogueira/)
